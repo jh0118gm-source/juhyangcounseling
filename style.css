@@ -40,15 +40,16 @@ a {
   text-decoration: none;
 }
 
-button,
-input,
-textarea,
-select {
+button, input, textarea, select {
   font: inherit;
 }
 
 button {
   cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .section {
@@ -72,8 +73,7 @@ button {
 .section-heading h2,
 .hero h1,
 .about-text h2,
-.contact-text h2,
-.maeum-heading h2 {
+.contact-text h2 {
   font-family: "Gowun Batang", serif;
   font-weight: 700;
   letter-spacing: -1px;
@@ -91,9 +91,7 @@ button {
 }
 
 
-/* =========================================
-   HEADER
-========================================= */
+/* HEADER */
 
 .header {
   position: sticky;
@@ -154,16 +152,10 @@ button {
 }
 
 
-/* =========================================
-   HERO
-========================================= */
+/* HERO */
 
 .hero {
-  background: linear-gradient(
-    135deg,
-    #f7f6ef 0%,
-    #edf2e9 100%
-  );
+  background: linear-gradient(135deg, #f7f6ef 0%, #edf2e9 100%);
   padding: 90px 24px 80px;
 }
 
@@ -195,22 +187,6 @@ button {
   color: #69736a;
   font-size: 16px;
   line-height: 2.1;
-}
-
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 35px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--green);
-  color: var(--green-dark);
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-.hero-link:hover {
-  gap: 18px;
 }
 
 .hero-visual {
@@ -262,91 +238,7 @@ button {
 }
 
 
-/* =========================================
-   콘텐츠 안내
-========================================= */
-
-.content-intro {
-  padding: 100px 24px 110px;
-}
-
-.content-intro .section-heading {
-  margin-bottom: 45px;
-}
-
-.content-categories {
-  max-width: 1000px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.category-card {
-  display: block;
-  background: white;
-  padding: 36px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: 0.25s;
-}
-
-.category-card:hover {
-  transform: translateY(-4px);
-  border-color: #cbd8c9;
-  box-shadow: 0 12px 30px rgba(50, 70, 50, 0.06);
-}
-
-.category-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 25px;
-}
-
-.category-number {
-  color: #a0a69e;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.category-symbol {
-  font-size: 27px;
-}
-
-.category-card h3 {
-  font-family: "Gowun Batang", serif;
-  font-size: 25px;
-  margin-bottom: 12px;
-  color: var(--green-dark);
-}
-
-.category-card p {
-  color: var(--text-light);
-  font-size: 14px;
-  line-height: 2;
-}
-
-.category-link {
-  display: inline-block;
-  margin-top: 24px;
-  font-size: 13px;
-  color: var(--green);
-  font-weight: 500;
-}
-
-.journey-category {
-  background: #f7f8f3;
-}
-
-.story-category {
-  background: #fbf8f5;
-}
-
-
-/* =========================================
-   상담여정
-========================================= */
+/* 상담여정 */
 
 .journey-section {
   background: #f4f5ef;
@@ -375,19 +267,18 @@ button {
 }
 
 
-/* =========================================
-   게시글 카드
-========================================= */
+/* 게시글 카드 */
 
 .post-grid {
   max-width: 1120px;
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
 .post-card {
+  min-width: 0;
   background: white;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -408,29 +299,12 @@ button {
   font-size: 42px;
 }
 
-.cover-1 {
-  background: #e9efe5;
-}
-
-.cover-2 {
-  background: #f2ece6;
-}
-
-.cover-3 {
-  background: #e9ece5;
-}
-
-.cover-4 {
-  background: #f1eee7;
-}
-
-.cover-5 {
-  background: #e8efe9;
-}
-
-.cover-6 {
-  background: #f4eee9;
-}
+.cover-1 { background: #e9efe5; }
+.cover-2 { background: #f2ece6; }
+.cover-3 { background: #e9ece5; }
+.cover-4 { background: #f1eee7; }
+.cover-5 { background: #e8efe9; }
+.cover-6 { background: #f4eee9; }
 
 .post-content {
   padding: 25px;
@@ -447,6 +321,7 @@ button {
   line-height: 1.7;
   margin: 12px 0;
   word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .post-content > p {
@@ -454,6 +329,7 @@ button {
   font-size: 13px;
   line-height: 1.9;
   min-height: 74px;
+  word-break: keep-all;
 }
 
 .post-read {
@@ -475,9 +351,7 @@ button {
 }
 
 
-/* =========================================
-   마음 이야기
-========================================= */
+/* 마음 이야기 */
 
 .stories-section {
   background: var(--cream);
@@ -488,7 +362,7 @@ button {
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 auto 40px;
+  margin: 0 auto 25px;
 }
 
 .filter-btn {
@@ -499,6 +373,7 @@ button {
   color: #727a71;
   font-size: 13px;
   transition: 0.2s;
+  white-space: nowrap;
 }
 
 .filter-btn:hover {
@@ -513,138 +388,165 @@ button {
 }
 
 
-/* =========================================
-   마음틔움 소개 + 이곳에 담는 이야기
-========================================= */
+/* 검색창 */
 
-.maeum-intro {
-  padding: 105px 24px 100px;
+.story-search {
+  max-width: 520px;
+  margin: 0 auto 38px;
+  padding: 0 10px;
+}
+
+.story-search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #dedfd7;
+  border-radius: 7px;
+  padding: 0 17px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.story-search-box:focus-within {
+  border-color: #9aaf99;
+  box-shadow: 0 0 0 3px rgba(99, 125, 102, 0.08);
+}
+
+.story-search-box input {
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.story-search-box input::placeholder {
+  color: #a5aaa2;
+}
+
+.story-search-box span {
+  color: var(--green);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.story-empty {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 14px;
+  padding: 45px 10px;
+}
+
+
+/* 더보기 버튼 */
+
+.story-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+}
+
+.story-more-btn {
+  min-width: 145px;
+  padding: 11px 24px;
+  background: transparent;
+  border: 1px solid #cbd5c8;
+  border-radius: 30px;
+  color: var(--green-dark);
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.story-more-btn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.story-more-btn span {
+  margin-left: 8px;
+  font-size: 15px;
+}
+
+
+/* 소개 - 이전 2단 구성 복원 */
+
+.about-section {
+  padding: 110px 24px;
   background: #f1f3ed;
 }
 
-.maeum-intro-inner {
-  max-width: 920px;
-  margin: 0 auto;
+.about-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 85px;
+  align-items: center;
 }
 
-.maeum-heading {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.maeum-eyebrow {
-  display: block;
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
-}
-
-.maeum-heading h2 {
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.55;
-  color: var(--green-dark);
-  margin-bottom: 12px;
-}
-
-.maeum-heading > p {
-  color: var(--text-light);
-  font-size: 14px;
-}
-
-.maeum-content {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.maeum-philosophy {
-  text-align: center;
-  padding: 30px 20px 40px;
-}
-
-.maeum-philosophy > p:first-child {
-  font-family: "Gowun Batang", serif;
-  font-size: clamp(19px, 2.5vw, 23px);
-  line-height: 1.85;
-  font-weight: 700;
-  color: var(--green-dark);
-  margin-bottom: 23px;
-  word-break: keep-all;
-}
-
-.maeum-philosophy > p:last-child {
-  max-width: 650px;
-  margin: 0 auto;
-  font-size: 14px;
-  line-height: 2.1;
-  color: #6d756d;
-  word-break: keep-all;
-}
-
-.maeum-stories {
-  padding: 38px 42px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(220, 225, 216, 0.7);
-  border-radius: 10px;
-}
-
-.maeum-stories h3 {
-  font-family: "Gowun Batang", serif;
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--green-dark);
-  margin-bottom: 15px;
-}
-
-.maeum-stories > p {
-  font-size: 14px;
-  line-height: 2.1;
-  color: #6d756d;
-  word-break: keep-all;
-}
-
-.maeum-keywords {
+.about-visual {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 23px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.maeum-keywords span {
-  padding: 7px 14px;
-  border: 1px solid #d9e0d5;
-  border-radius: 30px;
-  color: #687b65;
-  font-size: 12px;
-  background: #fafbf8;
+.about-symbol {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: #dfe8da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 40px rgba(70, 95, 70, 0.06);
 }
 
-.maeum-message {
-  text-align: center;
-  padding: 55px 15px 5px;
+.about-symbol span {
+  font-size: 115px;
+  filter: drop-shadow(0 10px 10px rgba(60, 90, 60, 0.08));
 }
 
-.maeum-message p {
+.about-caption {
+  margin-top: 22px;
+  color: #879383;
   font-family: "Gowun Batang", serif;
-  color: #596b53;
-  font-size: clamp(17px, 2.5vw, 21px);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.about-text h2 {
+  color: var(--green-dark);
+  font-size: clamp(29px, 4vw, 40px);
+  line-height: 1.65;
+  margin-bottom: 25px;
+}
+
+.about-text > p:not(.eyebrow) {
+  color: #6d756d;
+  font-size: 14px;
+  line-height: 2.1;
+  margin-bottom: 17px;
+  word-break: keep-all;
+}
+
+.about-highlight {
+  margin: 28px 0;
+  padding: 22px 25px;
+  background: rgba(255, 255, 255, 0.7);
+  border-left: 3px solid #91a58c;
+  color: var(--green-dark);
+  font-family: "Gowun Batang", serif;
+  font-size: 17px;
   line-height: 1.9;
   word-break: keep-all;
 }
 
-.maeum-message span {
-  display: block;
-  margin-top: 18px;
-  color: #929c89;
-  font-size: 12px;
-  letter-spacing: 5px;
-}
 
-
-/* =========================================
-   문의
-========================================= */
+/* 문의 */
 
 .contact-section {
   padding: 90px 24px;
@@ -769,9 +671,7 @@ button {
 }
 
 
-/* =========================================
-   글 읽기 모달
-========================================= */
+/* 글 읽기 모달 */
 
 .article-modal {
   position: fixed;
@@ -820,9 +720,7 @@ button {
 }
 
 
-/* =========================================
-   FOOTER
-========================================= */
+/* FOOTER */
 
 .footer {
   background: #e9eee6;
@@ -873,9 +771,22 @@ button {
 }
 
 
-/* =========================================
-   태블릿 및 모바일
-========================================= */
+/* 화면 읽기용 숨김 텍스트 */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* 태블릿 */
 
 @media (max-width: 850px) {
 
@@ -940,47 +851,41 @@ button {
     bottom: 0;
   }
 
-  .content-intro {
-    padding: 75px 20px;
+  /* 상담여정은 태블릿에서도 3열 유지 */
+  .journey-post-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
 
-  .content-categories {
-    gap: 15px;
+  .journey-post-grid .post-content {
+    padding: 16px;
   }
 
-  .category-card {
-    padding: 25px;
+  .journey-post-grid .post-content h3 {
+    font-size: 14px;
   }
 
-  .post-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+  .journey-post-grid .post-content > p {
+    font-size: 12px;
+    min-height: 0;
   }
 
-  .maeum-intro {
-    padding: 80px 22px;
-  }
-
-  .maeum-heading {
-    margin-bottom: 35px;
-  }
-
-  .maeum-philosophy {
-    padding: 25px 12px 35px;
+  .journey-post-grid .post-cover {
+    height: 115px;
   }
 
   .about-inner {
-    grid-template-columns: 1fr;
-    gap: 45px;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 35px;
   }
 
   .about-symbol {
-    width: 200px;
-    height: 200px;
+    width: 210px;
+    height: 210px;
   }
 
   .about-symbol span {
-    font-size: 80px;
+    font-size: 85px;
   }
 
   .contact-inner {
@@ -994,9 +899,7 @@ button {
 }
 
 
-/* =========================================
-   작은 휴대폰
-========================================= */
+/* 작은 휴대폰 */
 
 @media (max-width: 560px) {
 
@@ -1051,117 +954,136 @@ button {
     font-size: 15px;
   }
 
-  .content-categories {
-    grid-template-columns: 1fr;
-  }
-
-  .category-card {
-    padding: 25px;
-  }
-
-  .category-card h3 {
-    font-size: 22px;
-  }
-
   .journey-message {
-    margin-bottom: 40px;
+    margin-bottom: 35px;
   }
 
   .journey-quote {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .journey-message > p {
-    font-size: 13px;
+    font-size: 12px;
   }
 
-  .post-grid {
-    grid-template-columns: 1fr;
+  /* 휴대폰에서도 상담여정 3개 가로 배치 */
+  .journey-post-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .journey-post-grid .post-cover {
+    height: 75px;
+    font-size: 25px;
+  }
+
+  .journey-post-grid .post-content {
+    padding: 10px 8px;
+  }
+
+  .journey-post-grid .post-category {
+    font-size: 10px;
+  }
+
+  .journey-post-grid .post-content h3 {
+    font-size: 11px;
+    line-height: 1.55;
+    margin: 7px 0;
+    word-break: break-word;
+  }
+
+  .journey-post-grid .post-content > p {
+    font-size: 10px;
+    line-height: 1.6;
+    min-height: 0;
+    word-break: break-word;
+  }
+
+  .journey-post-grid .post-read {
+    font-size: 10px;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .journey-post-grid .post-date {
+    font-size: 9px;
+    margin-top: 10px;
+  }
+
+  /* 마음 이야기 카드 */
+  .story-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
     gap: 18px;
   }
 
-  .post-cover {
+  .story-grid .post-cover {
     height: 120px;
   }
 
-  .post-content {
+  .story-grid .post-content {
     padding: 22px;
   }
 
-  .post-content > p {
-    min-height: auto;
+  .story-grid .post-content h3 {
+    font-size: 16px;
+  }
+
+  .story-grid .post-content > p {
+    font-size: 13px;
+    min-height: 0;
   }
 
   .story-filter {
     gap: 7px;
-    margin-bottom: 30px;
+    margin-bottom: 22px;
   }
 
   .filter-btn {
-    padding: 8px 13px;
-    font-size: 12px;
-  }
-
-  .maeum-intro {
-    padding: 70px 18px;
-  }
-
-  .maeum-heading {
-    margin-bottom: 28px;
-  }
-
-  .maeum-heading h2 {
-    font-size: 29px;
-  }
-
-  .maeum-heading > p {
-    font-size: 13px;
-  }
-
-  .maeum-philosophy {
-    padding: 22px 3px 30px;
-  }
-
-  .maeum-philosophy > p:first-child {
-    font-size: 18px;
-  }
-
-  .maeum-philosophy > p:last-child {
-    font-size: 13px;
-  }
-
-  .maeum-stories {
-    padding: 28px 23px;
-  }
-
-  .maeum-stories h3 {
-    font-size: 19px;
-  }
-
-  .maeum-stories > p {
-    font-size: 13px;
-  }
-
-  .maeum-keywords {
-    gap: 7px;
-    margin-top: 20px;
-  }
-
-  .maeum-keywords span {
-    padding: 7px 11px;
+    padding: 8px 12px;
     font-size: 11px;
   }
 
-  .maeum-message {
-    padding-top: 42px;
+  .story-search {
+    margin-bottom: 28px;
+    padding: 0;
   }
 
-  .maeum-message p {
-    font-size: 17px;
+  .story-search-box input {
+    height: 45px;
+    font-size: 12px;
+  }
+
+  .story-more-wrap {
+    margin-top: 30px;
+  }
+
+  /* 소개 */
+  .about-section {
+    padding: 75px 22px;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-symbol {
+    width: 190px;
+    height: 190px;
+  }
+
+  .about-symbol span {
+    font-size: 78px;
+  }
+
+  .about-caption {
+    margin-top: 15px;
+    font-size: 12px;
   }
 
   .about-text h2 {
-    font-size: 31px;
+    font-size: 29px;
+    margin-bottom: 20px;
   }
 
   .about-text > p:not(.eyebrow) {
@@ -1169,9 +1091,11 @@ button {
   }
 
   .about-highlight {
+    padding: 18px;
     font-size: 15px;
   }
 
+  /* 문의 */
   .contact-section {
     padding: 70px 18px;
   }
@@ -1189,6 +1113,7 @@ button {
     gap: 0;
   }
 
+  /* 글 읽기 */
   .article-modal {
     padding: 12px;
   }
@@ -1207,6 +1132,7 @@ button {
     line-height: 2;
   }
 
+  /* 푸터 */
   .footer {
     padding: 40px 18px 20px;
   }
@@ -1218,5 +1144,36 @@ button {
   .footer-bottom {
     flex-direction: column;
     gap: 5px;
+  }
+}
+
+
+/* 아주 좁은 휴대폰 */
+
+@media (max-width: 360px) {
+
+  .journey-post-grid {
+    gap: 5px;
+  }
+
+  .journey-post-grid .post-content {
+    padding: 8px 6px;
+  }
+
+  .journey-post-grid .post-content h3 {
+    font-size: 10px;
+  }
+
+  .journey-post-grid .post-content > p {
+    font-size: 9px;
+  }
+
+  .journey-post-grid .post-read {
+    font-size: 9px;
+  }
+
+  .filter-btn {
+    padding: 7px 10px;
+    font-size: 10px;
   }
 }
