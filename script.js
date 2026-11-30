@@ -231,6 +231,16 @@ const storyArticles = [
 
 
 /****************************************************
+ * 마음틔움 홈페이지 기능
+ *
+ * 중요:
+ * 기존 파일 맨 위의 CONTACT_EMAIL,
+ * journeyArticles 배열, storyArticles 배열은 그대로 유지하세요.
+ * 아래 코드는 그 데이터 바로 아래부터 파일 끝까지 교체하세요.
+ ****************************************************/
+
+
+/****************************************************
  * DOM 요소
  ****************************************************/
 
@@ -239,7 +249,16 @@ const mainNav = document.getElementById("mainNav");
 const journeyPosts = document.getElementById("journeyPosts");
 const storyPosts = document.getElementById("storyPosts");
 const storyFilters = document.getElementById("storyFilters");
+const storySearch = document.getElementById("storySearch");
+const storyMore = document.getElementById("storyMore");
+const storyEmpty = document.getElementById("storyEmpty");
 const contactForm = document.getElementById("contactForm");
+
+let currentStoryFilter = "all";
+let currentSearchTerm = "";
+let showAllStories = false;
+
+const INITIAL_STORY_COUNT = 3;
 
 
 /****************************************************
@@ -248,12 +267,14 @@ const contactForm = document.getElementById("contactForm");
 
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
   });
 }
@@ -269,27 +290,36 @@ function createPostCard(article, index) {
 
   const coverClass = `cover-${(index % 6) + 1}`;
 
-  card.innerHTML = `
-    <div class="post-cover ${coverClass}">
-      ${article.icon || "🌱"}
-    </div>
+  const cover = document.createElement("div");
+  cover.className = `post-cover ${coverClass}`;
+  cover.textContent = article.icon || "🌱";
 
-    <div class="post-content">
-      <span class="post-category">${article.category}</span>
+  const content = document.createElement("div");
+  content.className = "post-content";
 
-      <h3>${article.title}</h3>
+  const category = document.createElement("span");
+  category.className = "post-category";
+  category.textContent = article.category;
 
-      <p>${article.summary}</p>
+  const title = document.createElement("h3");
+  title.textContent = article.title;
 
-      <button class="post-read" type="button">
-        글 읽어보기 →
-      </button>
+  const summary = document.createElement("p");
+  summary.textContent = article.summary;
 
-      <span class="post-date">${article.date || ""}</span>
-    </div>
-  `;
+  const readButton = document.createElement("button");
+  readButton.className = "post-read";
+  readButton.type = "button";
+  readButton.textContent = "글 읽어보기 →";
 
-  card.querySelector(".post-read").addEventListener("click", () => {
+  const date = document.createElement("span");
+  date.className = "post-date";
+  date.textContent = article.date || "";
+
+  content.append(category, title, summary, readButton, date);
+  card.append(cover, content);
+
+  readButton.addEventListener("click", () => {
     openArticle(article);
   });
 
@@ -320,33 +350,72 @@ function renderJourneyPosts() {
 
 
 /****************************************************
- * 이야기 게시글 표시
+ * 마음 이야기 필터링 및 검색
  ****************************************************/
 
-function renderStoryPosts(filter = "all") {
+function getFilteredStories() {
+  return storyArticles.filter(article => {
+    const matchesCategory =
+      currentStoryFilter === "all" ||
+      article.category === currentStoryFilter;
+
+    const searchText = [
+      article.title,
+      article.summary,
+      article.content,
+      article.category
+    ].join(" ").toLowerCase();
+
+    const matchesSearch =
+      !currentSearchTerm ||
+      searchText.includes(currentSearchTerm.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+}
+
+
+/****************************************************
+ * 마음 이야기 게시글 표시
+ ****************************************************/
+
+function renderStoryPosts() {
   if (!storyPosts) return;
+
+  const filtered = getFilteredStories();
 
   storyPosts.innerHTML = "";
 
-  const filtered = storyArticles.filter(article => {
-    if (filter === "all") return true;
-    return article.category === filter;
-  });
+  const visibleArticles = showAllStories
+    ? filtered
+    : filtered.slice(0, INITIAL_STORY_COUNT);
 
-  filtered.forEach((article, index) => {
+  visibleArticles.forEach((article, index) => {
     storyPosts.appendChild(createPostCard(article, index));
   });
 
-  if (filtered.length === 0) {
-    storyPosts.innerHTML = `
-      <p class="admin-empty">해당 주제의 글이 없습니다.</p>
-    `;
+  // 검색 결과가 없을 때
+  if (storyEmpty) {
+    storyEmpty.hidden = filtered.length !== 0;
+  }
+
+  // 더보기 버튼 표시 여부
+  if (storyMore) {
+    const hasMore = filtered.length > INITIAL_STORY_COUNT;
+
+    storyMore.hidden = !hasMore;
+
+    if (showAllStories && hasMore) {
+      storyMore.innerHTML = '접기 <span>−</span>';
+    } else {
+      storyMore.innerHTML = '더보기 <span>＋</span>';
+    }
   }
 }
 
 
 /****************************************************
- * 이야기 필터
+ * 카테고리 필터
  ****************************************************/
 
 if (storyFilters) {
@@ -357,9 +426,44 @@ if (storyFilters) {
 
       button.classList.add("active");
 
-      const filter = button.dataset.filter;
-      renderStoryPosts(filter);
+      currentStoryFilter = button.dataset.filter;
+      showAllStories = false;
+
+      renderStoryPosts();
     });
+  });
+}
+
+
+/****************************************************
+ * 검색 기능
+ ****************************************************/
+
+if (storySearch) {
+  storySearch.addEventListener("input", () => {
+    currentSearchTerm = storySearch.value.trim();
+    showAllStories = false;
+
+    renderStoryPosts();
+  });
+}
+
+
+/****************************************************
+ * 더보기 / 접기
+ ****************************************************/
+
+if (storyMore) {
+  storyMore.addEventListener("click", () => {
+    showAllStories = !showAllStories;
+    renderStoryPosts();
+
+    if (showAllStories) {
+      storyMore.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
   });
 }
 
@@ -378,41 +482,57 @@ function openArticle(article) {
   const modal = document.createElement("div");
   modal.className = "article-modal";
 
-  modal.innerHTML = `
-    <div class="article-modal-content">
-      <button class="article-modal-close" type="button"
-        aria-label="닫기">×</button>
+  const modalContent = document.createElement("div");
+  modalContent.className = "article-modal-content";
 
-      <p class="post-category">${article.category}</p>
+  const closeButton = document.createElement("button");
+  closeButton.className = "article-modal-close";
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", "닫기");
+  closeButton.textContent = "×";
 
-      <h2>${article.title}</h2>
+  const category = document.createElement("p");
+  category.className = "post-category";
+  category.textContent = article.category;
 
-      <p class="post-date">${article.date || ""}</p>
+  const title = document.createElement("h2");
+  title.textContent = article.title;
 
-      <div class="article-modal-body"></div>
-    </div>
-  `;
+  const date = document.createElement("p");
+  date.className = "post-date";
+  date.textContent = article.date || "";
 
-  const body = modal.querySelector(".article-modal-body");
+  const body = document.createElement("div");
+  body.className = "article-modal-body";
   body.textContent = article.content.trim();
 
+  modalContent.append(closeButton, category, title, date, body);
+  modal.appendChild(modalContent);
   document.body.appendChild(modal);
 
-  modal.querySelector(".article-modal-close")
-    .addEventListener("click", () => modal.remove());
+  document.body.style.overflow = "hidden";
+
+  function closeModal() {
+    modal.remove();
+    document.body.style.overflow = "";
+    document.removeEventListener("keydown", escHandler);
+  }
+
+  function escHandler(event) {
+    if (event.key === "Escape") {
+      closeModal();
+    }
+  }
+
+  closeButton.addEventListener("click", closeModal);
 
   modal.addEventListener("click", event => {
     if (event.target === modal) {
-      modal.remove();
+      closeModal();
     }
   });
 
-  document.addEventListener("keydown", function escHandler(event) {
-    if (event.key === "Escape") {
-      modal.remove();
-      document.removeEventListener("keydown", escHandler);
-    }
-  });
+  document.addEventListener("keydown", escHandler);
 }
 
 
@@ -444,9 +564,7 @@ if (contactForm) {
       CONTACT_EMAIL === "여기에이메일주소입력@example.com" ||
       CONTACT_EMAIL.includes("여기에")
     ) {
-      alert(
-        "먼저 script.js의 CONTACT_EMAIL에 실제 이메일 주소를 입력해 주세요."
-      );
+      alert("script.js의 CONTACT_EMAIL에 실제 이메일 주소를 입력해 주세요.");
       return;
     }
 
@@ -488,11 +606,6 @@ function renderAdminPreview() {
 
   if (!total || !waiting || !answered || !list) return;
 
-  /*
-    실제 문의 데이터는 서버에 저장되어 있지 않으므로
-    현재 미리보기는 빈 상태로 표시합니다.
-  */
-
   total.textContent = "0";
   waiting.textContent = "0";
   answered.textContent = "0";
@@ -522,5 +635,5 @@ if (currentYear) {
  ****************************************************/
 
 renderJourneyPosts();
-renderStoryPosts("all");
+renderStoryPosts();
 renderAdminPreview();
