@@ -8,19 +8,15 @@
   <title>마음틔움 | 마음이 자라고, 이해가 피어나는 곳</title>
 
   <link rel="stylesheet" href="style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- 헤더 -->
   <header class="header">
     <div class="header-inner">
-
       <a href="#home" class="logo">
         <span class="logo-icon">✿</span>
         마음틔움
@@ -36,19 +32,16 @@
         <a href="#stories">마음 이야기</a>
         <a href="#about">소개</a>
       </nav>
-
     </div>
   </header>
 
-
   <main>
 
-    <!-- 메인 -->
+    <!-- 메인 화면 -->
     <section class="hero" id="home">
       <div class="hero-inner">
 
         <div class="hero-text">
-
           <p class="eyebrow">마음틔움</p>
 
           <h1>
@@ -61,11 +54,6 @@
             서로의 이야기를 나누며,<br>
             함께 성장하기 위한 공간입니다.
           </p>
-
-          <a href="#stories" class="hero-link">
-            마음 이야기 읽어보기 <span>→</span>
-          </a>
-
         </div>
 
         <div class="hero-visual">
@@ -82,98 +70,12 @@
     </section>
 
 
-    <!-- 마음틔움 소개 + 이곳에 담는 이야기 -->
-    <section class="maeum-intro" id="about">
-
-      <div class="maeum-intro-inner">
-
-        <div class="maeum-heading">
-
-          <p class="maeum-eyebrow">ABOUT MAUMTIUM</p>
-
-          <h2>
-            마음틔움은<br>
-            이런 공간입니다.
-          </h2>
-
-          <p>
-            마음을 이해하고, 함께 성장하는 곳
-          </p>
-
-        </div>
-
-
-        <div class="maeum-content">
-
-          <!-- 마음틔움의 가치관 -->
-          <div class="maeum-philosophy">
-
-            <p>
-              아이는 문제가 없습니다.<br>
-              다만, 이해받아야 할 마음이 있을 뿐입니다.
-            </p>
-
-            <p>
-              마음틔움은 아이들의 마음을 있는 그대로 바라보고
-              이해하는 것에서 시작합니다.
-              아이마다 저마다의 속도와 이야기가 있으며,
-              그 안에는 충분히 존중받아야 할 마음과
-              성장할 수 있는 가능성이 담겨 있습니다.
-            </p>
-
-          </div>
-
-
-          <!-- 이곳에 담는 이야기 -->
-          <div class="maeum-stories">
-
-            <h3>이곳에 담는 이야기</h3>
-
-            <p>
-              이곳에는 아이들의 마음을 이해하기 위해 고민했던 기록,
-              상담을 배우며 성장하는 과정, 그리고 아이와 부모가
-              함께 행복해질 수 있는 방법에 관한 이야기를 담습니다.
-            </p>
-
-            <div class="maeum-keywords">
-
-              <span>상담과 성장</span>
-              <span>아이의 마음</span>
-              <span>부모와 소통</span>
-              <span>함께하는 변화</span>
-
-            </div>
-
-          </div>
-
-
-          <!-- 마음틔움의 메시지 -->
-          <div class="maeum-message">
-
-            <p>
-              한 사람의 마음을 이해하는 일에서<br>
-              작은 변화는 시작됩니다.
-            </p>
-
-            <span>마 음 틔 움</span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
     <!-- 상담여정 -->
     <section class="journey-section section" id="journey">
 
       <div class="section-heading">
         <p class="eyebrow">MY JOURNEY</p>
-
         <h2>상담이라는 길을 걷는 중</h2>
-
         <p>
           배우고, 고민하고, 경험하며<br>
           좋은 상담교사가 되기 위한 여정을 기록합니다.
@@ -181,7 +83,6 @@
       </div>
 
       <div class="journey-message">
-
         <div class="journey-quote">
           “사람을 이해하려는 마음만큼은<br>
           꾸준히 지켜가고 싶습니다.”
@@ -193,10 +94,9 @@
           훗날 상담교사가 되었을 때 지금의 기록들이
           저를 돌아보는 이정표가 되기를 바랍니다.
         </p>
-
       </div>
 
-      <div class="post-grid" id="journeyPosts"></div>
+      <div class="post-grid journey-post-grid" id="journeyPosts"></div>
 
     </section>
 
@@ -206,38 +106,99 @@
 
       <div class="section-heading">
         <p class="eyebrow">STORIES</p>
-
         <h2>마음 이야기</h2>
-
         <p>
           사람의 마음과 관계에 관한 생각을 나누며<br>
           서로를 조금 더 이해해 봅니다.
         </p>
       </div>
 
-
+      <!-- 카테고리 -->
       <div class="story-filter" id="storyFilters">
-
-        <button class="filter-btn active" data-filter="all">
-          전체
-        </button>
-
-        <button class="filter-btn" data-filter="아이">
-          아이와 마음
-        </button>
-
-        <button class="filter-btn" data-filter="공감">
-          공감과 이해
-        </button>
-
-        <button class="filter-btn" data-filter="관계">
-          관계와 성장
-        </button>
-
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="아이">아이와 마음</button>
+        <button class="filter-btn" data-filter="공감">공감과 이해</button>
+        <button class="filter-btn" data-filter="관계">관계와 성장</button>
       </div>
 
+      <!-- 검색 -->
+      <div class="story-search">
+        <label class="sr-only" for="storySearch">마음 이야기 검색</label>
+        <div class="story-search-box">
+          <input
+            type="search"
+            id="storySearch"
+            placeholder="찾고 싶은 이야기를 검색해 보세요."
+            autocomplete="off"
+          >
+          <span aria-hidden="true">⌕</span>
+        </div>
+      </div>
 
+      <!-- 게시글 -->
       <div class="post-grid story-grid" id="storyPosts"></div>
+
+      <!-- 검색 결과 없음 -->
+      <p class="story-empty" id="storyEmpty" hidden>
+        검색 결과가 없습니다. 다른 단어로 검색해 보세요.
+      </p>
+
+      <!-- 더보기 -->
+      <div class="story-more-wrap">
+        <button type="button" class="story-more-btn" id="storyMore">
+          더보기 <span>＋</span>
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- 소개 -->
+    <section class="about-section" id="about">
+
+      <div class="about-inner">
+
+        <div class="about-visual">
+          <div class="about-symbol">
+            <span>🌱</span>
+          </div>
+          <p class="about-caption">마음이 자라는 시간</p>
+        </div>
+
+        <div class="about-text">
+          <p class="eyebrow">ABOUT MAUMTIUM</p>
+
+          <h2>
+            마음틔움은<br>
+            마음을 이해하고<br>
+            함께 성장하는 공간입니다.
+          </h2>
+
+          <p>
+            사람의 마음을 이해하고, 서로의 이야기를 나누며,
+            함께 성장하기 위한 공간입니다.
+          </p>
+
+          <p>
+            상담을 공부하며 만나는 다양한 생각과 경험,
+            아이들의 마음을 이해하기 위한 고민,
+            그리고 관계 속에서 발견하는 작은 변화들을 기록합니다.
+          </p>
+
+          <div class="about-highlight">
+            아이는 문제가 없습니다.<br>
+            다만, 이해받아야 할 마음이 있을 뿐입니다.
+          </div>
+
+          <p>
+            작은 관심이 이해가 되고, 이해가 관계가 되고,
+            관계가 성장으로 이어질 수 있도록.
+            마음틔움은 한 사람의 마음을 이해하는 일에서
+            시작합니다.
+          </p>
+        </div>
+
+      </div>
 
     </section>
 
@@ -248,25 +209,19 @@
       <div class="contact-inner">
 
         <div class="contact-text">
-
           <p class="eyebrow">CONTACT</p>
-
           <h2>함께 이야기를 나누고 싶다면</h2>
-
           <p>
             궁금한 점이나 마음틔움에 전하고 싶은 이야기가 있다면
             편하게 연락해 주세요.
           </p>
-
         </div>
 
         <form id="contactForm" class="contact-form">
 
           <div class="form-row">
-
             <div class="form-field">
               <label for="contactName">이름</label>
-
               <input
                 type="text"
                 id="contactName"
@@ -278,7 +233,6 @@
 
             <div class="form-field">
               <label for="contactEmail">이메일</label>
-
               <input
                 type="email"
                 id="contactEmail"
@@ -287,32 +241,22 @@
                 required
               >
             </div>
-
           </div>
 
-
           <div class="form-field">
-
             <label for="contactType">문의 유형</label>
-
             <select id="contactType" name="type" required>
-
               <option value="">문의 유형을 선택해 주세요</option>
               <option>상담 관련 문의</option>
               <option>프로그램 및 활동 문의</option>
               <option>협업 및 제휴 문의</option>
               <option>이용 관련 문의</option>
               <option>기타</option>
-
             </select>
-
           </div>
 
-
           <div class="form-field">
-
             <label for="contactMessage">문의 내용</label>
-
             <textarea
               id="contactMessage"
               name="message"
@@ -320,20 +264,12 @@
               placeholder="나누고 싶은 이야기를 작성해 주세요."
               required
             ></textarea>
-
           </div>
 
-
           <label class="privacy-check">
-
             <input type="checkbox" id="privacyAgree" required>
-
-            <span>
-              문의 내용 전달을 위한 개인정보 처리에 동의합니다.
-            </span>
-
+            <span>문의 내용 전달을 위한 개인정보 처리에 동의합니다.</span>
           </label>
-
 
           <button type="submit" class="contact-submit">
             문의 보내기 →
@@ -354,7 +290,6 @@
 
   <!-- 푸터 -->
   <footer class="footer">
-
     <div class="footer-inner">
 
       <a href="#home" class="logo footer-logo">
@@ -374,21 +309,12 @@
       </div>
 
       <div class="footer-bottom">
-
-        <span>
-          © <span id="currentYear"></span> 마음틔움
-        </span>
-
-        <span>
-          사람의 마음을 이해하고 함께 성장합니다.
-        </span>
-
+        <span>© <span id="currentYear"></span> 마음틔움</span>
+        <span>사람의 마음을 이해하고 함께 성장합니다.</span>
       </div>
 
     </div>
-
   </footer>
-
 
   <script src="script.js"></script>
 
